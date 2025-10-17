@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Truthy",
+  "version": "1.0",
+  "description": "Analyze content across social media for truthfulness with Truthy",
+  "permissions": ["storage", "scripting", "activeTab", "contextMenus"],
+  "host_permissions": ["http://127.0.0.1:5000/*", "http://localhost:5000/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.reddit.com/*", "*://*.linkedin.com/*", "*://*.instagram.com/*", "file://*/demo.html"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png"
+    
+  }
+}

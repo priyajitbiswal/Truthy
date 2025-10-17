@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truthy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 320px;
+      padding: 15px;
+      margin: 0;
+    }
+    
+    h1 {
+      color: #333;
+      font-size: 18px;
+      margin-top: 0;
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .auth-container, .content-container, .result-container {
+      display: none;
+    }
+    
+    .active {
+      display: block;
+    }
+    
+    .form-group {
+      margin-bottom: 10px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    
+    button {
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      width: 100%;
+      margin-top: 5px;
+    }
+    
+    button:hover {
+      background-color: #3b78e7;
+    }
+    
+    .tab-container {
+      display: flex;
+      margin-bottom: 15px;
+    }
+    
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      background-color: #f1f1f1;
+      cursor: pointer;
+    }
+    
+    .tab.active {
+      background-color: #4285f4;
+      color: white;
+    }
+    
+    .result-card {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      color: white;
+      border-radius: 15px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    
+    .approved { background-color: #34a853; }
+    .disputed { background-color: #ea4335; }
+    .unverifiable { background-color: #fbbc05; }
+    .ai-generated { background-color: #ff6d01; }
+    
+    .logout-btn {
+      background-color: #ea4335;
+      margin-top: 15px;
+    }
+    
+    .user-info {
+      text-align: right;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Truthy</h1>
+  
+  <div class="container">
+    <div id="auth-container" class="auth-container active">
+      <div class="tab-container">
+        <div id="login-tab" class="tab active">Login</div>
+        <div id="register-tab" class="tab">Register</div>
+      </div>
+      
+      <form id="login-form" class="active">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" required>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" required>
+        </div>
+        <div class="form-group">
+          <label for="register-confirm">Confirm Password</label>
+          <input type="password" id="register-confirm" required>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+    </div>
+    
+    <div id="content-container" class="content-container">
+      <div class="user-info">
+        Logged in as <span id="username">User</span>
+      </div>
+      
+      <div class="form-group">
+        <label for="url-input">Enter URL or paste content</label>
+        <input type="text" id="url-input" placeholder="https://...">
+      </div>
+      
+      <button id="analyze-btn">Analyze Content</button>
+      <button id="logout-btn" class="logout-btn">Logout</button>
+    </div>
+    
+    <div id="result-container" class="result-container">
+      <div class="result-card">
+        <div id="status-badge" class="status-badge approved">Approved ✅</div>
+        <h3 id="claim-text">Claim</h3>
+        <p><strong>Reason:</strong> <span id="reason-text"></span></p>
+        <p><strong>Confidence:</strong> <span id="confidence-text"></span></p>
+      </div>
+      <button id="back-btn">Analyze Another</button>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
